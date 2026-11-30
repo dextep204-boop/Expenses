@@ -1,10 +1,15 @@
+using Microsoft.EntityFrameworkCore;
+using Expenses.Data;
 using Expenses.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents();
+builder.Services.AddDbContextFactory<ExpensesContext>(o =>
+    o.UseSqlite("Data Source=expenses.db"));
 
+builder.Services.AddQuickGridEntityFrameworkAdapter();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
