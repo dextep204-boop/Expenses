@@ -1,0 +1,43 @@
+<div class="card mb-2">
+    <div class="card-body">
+
+        @if (!string.IsNullOrEmpty(Caption))
+        {
+            <h4>@Caption</h4>
+            <hr />
+        }
+
+        <h5 class="card-title">@Expense.Title</h5>
+
+        <p>Сума: @Expense.Amount грн</p>
+        <p>Дата: @Expense.SpentOn.ToString("dd.MM.yyyy")</p>
+
+        @if (ShowDetails)
+        {
+            <p>Заплановано: @Expense.PlannedAmount грн</p>
+            <p>Спосіб оплати: @Expense.PaymentMethod</p>
+            <p>Коментар: @Expense.Comment</p>
+            <p>Необхідна витрата: @(Expense.IsNecessary ? "Так" : "Ні")</p>
+
+            @if (Expense.Amount > Expense.PlannedAmount)
+            {
+                <span class="badge bg-danger">Перевитрата</span>
+            }
+            else
+            {
+                <span class="badge bg-success">У межах бюджету</span>
+            }
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public Expense Expense { get; set; } = default!;
+
+    [Parameter]
+    public string? Caption { get; set; }
+
+    [Parameter]
+    public bool ShowDetails { get; set; } = true;
+}
