@@ -27,6 +27,7 @@ namespace Expenses.Migrations
                         .HasColumnType("REAL");
 
                     b.Property<string>("Comment")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("IsNecessary")
@@ -43,9 +44,13 @@ namespace Expenses.Migrations
 
                     b.Property<string>("Title")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Title", "SpentOn", "Amount", "PaymentMethod")
+                        .IsUnique();
 
                     b.ToTable("Expenses");
                 });
