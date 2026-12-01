@@ -14,7 +14,7 @@
     <a href="expenses/create">Create New</a>
 </p>
 
-<QuickGrid Class="table" Items="@context.Expenses.OrderBy(e => e.Id).Skip((CurrentPage - 1) * PageSize).Take(PageSize)">
+<QuickGrid Class="table" Items="@context.Expenses.Include(x => x.Category).Include(x => x.Account).OrderBy(e => e.Id).Skip((CurrentPage - 1) * PageSize).Take(PageSize)">
     <PropertyColumn Property="expense => expense.Title" />
     <PropertyColumn Property="expense => expense.Amount" />
     <PropertyColumn Property="expense => expense.PlannedAmount" />
@@ -22,7 +22,8 @@
     <PropertyColumn Property="expense => expense.Comment" />
     <PropertyColumn Property="expense => expense.IsNecessary" />
     <PropertyColumn Property="expense => expense.PaymentMethod" />
-
+<PropertyColumn Property="expense => expense.Category!.Name" Title="Категорія" />
+<PropertyColumn Property="expense => expense.Account!.Name" Title="Рахунок" /> 
     <TemplateColumn Context="expense">
         <a href="@($"expenses/edit?id={expense.Id}")">Edit</a> |
         <a href="@($"expenses/details?id={expense.Id}")">Details</a> |

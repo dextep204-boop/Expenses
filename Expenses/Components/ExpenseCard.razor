@@ -11,7 +11,8 @@
 
         <p>Сума: @Expense.Amount грн</p>
         <p>Дата: @Expense.SpentOn.ToString("dd.MM.yyyy")</p>
-
+<p>Категорія: @Expense.Category?.Name</p>
+<p>Рахунок: @Expense.Account?.Name</p>
         @if (ShowDetails)
         {
             <p>Заплановано: @Expense.PlannedAmount грн</p>

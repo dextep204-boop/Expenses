@@ -1,7 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Expenses.Models;
 
-
 namespace Expenses.Data;
 
 public class ExpensesContext : DbContext
@@ -12,6 +11,8 @@ public class ExpensesContext : DbContext
     }
 
     public DbSet<Expense> Expenses => Set<Expense>();
+    public DbSet<Category> Categories => Set<Category>();
+    public DbSet<Account> Accounts => Set<Account>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -30,5 +31,17 @@ public class ExpensesContext : DbContext
                 x.PaymentMethod
             })
             .IsUnique();
+
+        b.Entity<Expense>()
+            .HasOne(x => x.Category)
+            .WithMany()
+            .HasForeignKey(x => x.CategoryId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        b.Entity<Expense>()
+            .HasOne(x => x.Account)
+            .WithMany()
+            .HasForeignKey(x => x.AccountId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

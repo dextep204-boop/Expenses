@@ -60,7 +60,26 @@
     <option value="BankTransfer">Банківський переказ</option>
 </InputSelect>
                 <ValidationMessage For="() => Expense.PaymentMethod" class="text-danger" /> 
-            </div>        
+            </div>     
+            <div class="mb-3">
+    <label class="form-label">Категорія</label>
+    <InputSelect @bind-Value="Expense.CategoryId" class="form-select">
+        @foreach (var c in categories)
+        {
+            <option value="@c.Id">@c.Name</option>
+        }
+    </InputSelect>
+</div>
+
+<div class="mb-3">
+    <label class="form-label">Рахунок</label>
+    <InputSelect @bind-Value="Expense.AccountId" class="form-select">
+        @foreach (var a in accounts)
+        {
+            <option value="@a.Id">@a.Name</option>
+        }
+    </InputSelect>
+</div>   
             <button type="submit" class="btn btn-primary">Create</button>
         </EditForm>
     </div>
@@ -71,6 +90,25 @@
 </div>
 
 @code {
+    private List<Category> categories = new();
+private List<Account> accounts = new();
+
+protected override async Task OnInitializedAsync()
+{
+    await using var db = await DbFactory.CreateDbContextAsync();
+
+    categories = await db.Categories
+        .OrderBy(c => c.Name).ToListAsync();
+
+    accounts = await db.Accounts
+        .OrderBy(a => a.Name).ToListAsync();
+
+    if (Expense.CategoryId == 0)
+        Expense.CategoryId = categories.FirstOrDefault()?.Id ?? 0;
+
+    if (Expense.AccountId == 0)
+        Expense.AccountId = accounts.FirstOrDefault()?.Id ?? 0;
+}
     private string? error;
 
     [SupplyParameterFromForm]

@@ -35,7 +35,10 @@
     protected override async Task OnInitializedAsync()
     {
         using var context = DbFactory.CreateDbContext();
-        expense = await context.Expenses.FirstOrDefaultAsync(m => m.Id == Id);
+     expense = await context.Expenses
+    .Include(x => x.Category)
+    .Include(x => x.Account)
+    .FirstOrDefaultAsync(m => m.Id == Id);
 
         if (expense is null)
         {

@@ -1,0 +1,36 @@
+@page "/accounts"
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.QuickGrid
+@using Expenses.Models
+@using Expenses.Data
+@implements IAsyncDisposable
+@inject IDbContextFactory<Expenses.Data.ExpensesContext> DbFactory
+
+<PageTitle>Index</PageTitle>
+
+<h1>Index</h1>
+
+<p>
+    <a href="accounts/create">Create New</a>
+</p>
+
+<QuickGrid Class="table" Items="context.Accounts">
+    <PropertyColumn Property="account => account.Name" />
+
+    <TemplateColumn Context="account">
+        <a href="@($"accounts/edit?id={account.Id}")">Edit</a> |
+        <a href="@($"accounts/details?id={account.Id}")">Details</a> |
+        <a href="@($"accounts/delete?id={account.Id}")">Delete</a>
+    </TemplateColumn>
+</QuickGrid>
+
+@code {
+    private ExpensesContext context = default!;
+
+    protected override void OnInitialized()
+    {
+        context = DbFactory.CreateDbContext();
+    }
+
+    public async ValueTask DisposeAsync() => await context.DisposeAsync();
+}
